@@ -1,0 +1,55 @@
+[root@git-server ~]# mkdir /final
+[root@git-server ~]# cd /final/
+[root@git-server final]# git init
+hint: Using 'master' as the name for the initial branch. This default branch name
+hint: is subject to change. To configure the initial branch name to use in all
+hint: of your new repositories, which will suppress this warning, call:
+hint:
+hint:   git config --global init.defaultBranch <name>
+hint:
+hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+hint: 'development'. The just-created branch can be renamed via this command:
+hint:
+hint:   git branch -m <name>
+hint:
+hint: Disable this message with "git config set advice.defaultBranchName false"
+Initialized empty Git repository in /final/.git/
+[root@git-server final]# git clone https://github.com/sanjayguruji/devops-mumbai.git
+Cloning into 'devops-mumbai'...
+remote: Enumerating objects: 80, done.
+remote: Counting objects: 100% (80/80), done.
+remote: Compressing objects: 100% (50/50), done.
+remote: Total 80 (delta 15), reused 29 (delta 1), pack-reused 0 (from 0)
+Receiving objects: 100% (80/80), 12.75 KiB | 4.25 MiB/s, done.
+Resolving deltas: 100% (15/15), done.
+[root@git-server final]# ll
+total 0
+drwxr-xr-x. 5 root root 147 Sep 27 09:17 devops-mumbai
+[root@git-server final]# cd /devops-mumbai
+bash: cd: /devops-mumbai: No such file or directory
+[root@git-server final]# cd devops-mumbai/
+[root@git-server devops-mumbai]# git remote -v
+origin  https://github.com/sanjayguruji/devops-mumbai.git (fetch)
+origin  https://github.com/sanjayguruji/devops-mumbai.git (push)
+[root@git-server devops-mumbai]# git remote remove origin
+[root@git-server devops-mumbai]# git remote add origin git@github.com:swayam124/xyz.git
+[root@git-server devops-mumbai]# git add .
+[root@git-server devops-mumbai]# git commit -m done -a
+On branch main
+nothing to commit, working tree clean
+[root@git-server devops-mumbai]# git push origin main
+The authenticity of host 'github.com (140.82.113.4)' can't be established.
+ED25519 key fingerprint is SHA256:+DiY3wvvV6TuJJhbpZisF/zLDA0zPMSvHdkr4UvCOqU.
+This key is not known by any other names
+Are you sure you want to continue connecting (yes/no/[fingerprint])? yes
+Warning: Permanently added 'github.com' (ED25519) to the list of known hosts.
+Enumerating objects: 80, done.
+Counting objects: 100% (80/80), done.
+Delta compression using up to 2 threads
+Compressing objects: 100% (36/36), done.
+Writing objects: 100% (80/80), 12.75 KiB | 6.38 MiB/s, done.
+Total 80 (delta 15), reused 80 (delta 15), pack-reused 0 (from 0)
+remote: Resolving deltas: 100% (15/15), done.
+To github.com:swayam124/xyz.git
+ * [new branch]      main -> main
+[root@git-server devops-mumbai]#
